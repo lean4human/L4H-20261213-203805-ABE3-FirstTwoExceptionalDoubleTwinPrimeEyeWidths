@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "11219478e3bab7a9fd1defdfe61e7f030b0c948623db7e347cec3b6c2c1aa7ca",
-      "source": {
-        "revision": "bd12b91cb84105daa98b907f1fbe86a7cdbae2ce",
-        "path": "README.md",
-        "sha256": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856",
-        "authors": [
-          "Li Jingtao"
-        ],
-        "locator": "Comments, first two exceptions with smallest prime five, line 11",
-        "prior_credit": "Li Jingtao, OEIS A401812, revision thirty-two, November 2026."
-      },
       "reading": {
         "en": {
           "statement": "Among widths $5\\le k\\le 1273$ with the smallest prime $n_1-k=5$, the only qualifying widths are $13$ and $1273$, witnessed by centers $(18,30)$ and $(1278,2550)$.",
@@ -35,7 +23,43 @@
           "title": "最初两个例外双孪生素数图形列宽",
           "value": "该有限结论验证两个例子，并在给定最小素数的条件下排除其间的其他列宽。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The finite interval ends at the second witness.",
+        "correspondence": {
+          "conclusion": "Among widths $5\\le k\\le 1273$ with the smallest prime $n_1-k=5$, the only qualifying widths are $13$ and $1273$, witnessed by centers $(18,30)$ and $(1278,2550)$.",
+          "correspondence": "The target includes both concrete witnesses and excludes every other width in the interval with smaller center equal to the width plus five. Trial division verified the entire interval.",
+          "definitions": "The two centers have exactly the source’s neighbor tests and one of its two diagonal offsets.",
+          "hypotheses": "For a width $k$, each center has prime neighbors at offsets $-1$, $1$, $-k$ and $k$. The larger center has offset $k+1$ or $k-1$ from the smaller.",
+          "reviewer": "site-review-6ClqDA7z9y8Imr2G6rGIB3Hywu7B1ArLEP9pILrsPbg",
+          "scope": "Comments, first two exceptions with smallest prime five, line 11",
+          "source_statement": "The term k=13 is an exceptional case where n_1 - k = 5. The next such exception occurs at k=1273 (with n_1=1278 and n_2=2550). By the Hardy-Littlewood k-tuple conjecture, infinitely many such exceptions (with k == 13 (mod 30)) are expected."
+        },
+        "dependencies": "Mathlib natural number arithmetic and primality.",
+        "domains": "Natural widths and centers. Primality is Mathlib Nat.Prime.",
+        "evidence": {
+          "audit_sha256": "d0a5da14a5eca8db378f644cb9a19e595a3e9c46c8f955fae5b925179dd00efb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e513c378de7bf9d310c8cd513f262eaa521454377390c487783cdb59785e83f7"
+        },
+        "nonvacuity": "Width thirteen and centers eighteen and thirty are verified concrete values from the source.",
+        "preparer": "site-publication-bd12b91cb84105daa98b907f1fbe86a7cdbae2ce",
+        "reviewer": "site-review-6ClqDA7z9y8Imr2G6rGIB3Hywu7B1ArLEP9pILrsPbg",
+        "source_sha256": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856",
+        "target_digest": "11219478e3bab7a9fd1defdfe61e7f030b0c948623db7e347cec3b6c2c1aa7ca"
+      },
+      "source": {
+        "authors": [
+          "Li Jingtao"
+        ],
+        "locator": "Comments, first two exceptions with smallest prime five, line 11",
+        "path": "README.md",
+        "prior_credit": "Li Jingtao, OEIS A401812, revision thirty-two, November 2026.",
+        "revision": "bd12b91cb84105daa98b907f1fbe86a7cdbae2ce",
+        "sha256": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856"
+      },
+      "state": "ready",
+      "target_digest": "11219478e3bab7a9fd1defdfe61e7f030b0c948623db7e347cec3b6c2c1aa7ca"
     }
   }
 }
