@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The term k=13 is an exceptional case where n_1 - k = 5. The next such exception occurs at k=1273 (with n_1=1278 and n_2=2550).",
+      "id": "source-1",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  strictDoubleTwinPrimeEye 13 18 30 ∧ strictDoubleTwinPrimeEye 1273 1278 2550 ∧\n    ∀ k : ℕ, 5 ≤ k → k ≤ 1273 →\n      (∃ n₂, strictDoubleTwinPrimeEye k (k + 5) n₂) → k = 13 ∨ k = 1273",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bd12b91cb84105daa98b907f1fbe86a7cdbae2ce",
+  "reading": {
+    "en": {
+      "contribution": "The finite claim certifies both examples and excludes intermediate widths for this smallest-prime condition.",
+      "credit": "Li Jingtao, OEIS A401812, revision thirty-two, November 2026.",
+      "motivation": "The finite claim certifies both examples and excludes intermediate widths for this smallest-prime condition.",
+      "statement": "Among widths $5\\le k\\le 1273$ with the smallest prime $n_1-k=5$, the only qualifying widths are $13$ and $1273$, witnessed by centers $(18,30)$ and $(1278,2550)$.",
+      "title": "The first two exceptional double twin prime eye widths"
+    },
+    "zh": {
+      "contribution": "该有限结论验证两个例子，并在给定最小素数的条件下排除其间的其他列宽。",
+      "credit": "Li Jingtao，整数数列在线百科全书 A401812，二〇二六年十一月第三十二版。",
+      "motivation": "该有限结论验证两个例子，并在给定最小素数的条件下排除其间的其他列宽。",
+      "statement": "在 $5\\le k\\le1273$ 且最小素数 $n_1-k=5$ 时，只有列宽 $13$ 和 $1273$ 符合条件，对应的中心分别是 $(18,30)$ 和 $(1278,2550)$。",
+      "title": "最初两个例外双孪生素数图形列宽"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-203805-ABE3-FirstTwoExceptionalDoubleTwinPrimeEyeWidths",
+  "review_scope": {
+    "boundary_cases": "The finite interval ends at the second witness.",
+    "correspondence": {
+      "conclusion": "Among widths $5\\le k\\le 1273$ with the smallest prime $n_1-k=5$, the only qualifying widths are $13$ and $1273$, witnessed by centers $(18,30)$ and $(1278,2550)$.",
+      "correspondence": "The target includes both concrete witnesses and excludes every other width in the interval with smaller center equal to the width plus five. Trial division verified the entire interval.",
+      "definitions": "The two centers have exactly the source’s neighbor tests and one of its two diagonal offsets.",
+      "hypotheses": "For a width $k$, each center has prime neighbors at offsets $-1$, $1$, $-k$ and $k$. The larger center has offset $k+1$ or $k-1$ from the smaller.",
+      "reviewer": "site-review-6ClqDA7z9y8Imr2G6rGIB3Hywu7B1ArLEP9pILrsPbg",
+      "scope": "Comments, first two exceptions with smallest prime five, line 11",
+      "source_statement": "The term k=13 is an exceptional case where n_1 - k = 5. The next such exception occurs at k=1273 (with n_1=1278 and n_2=2550). By the Hardy-Littlewood k-tuple conjecture, infinitely many such exceptions (with k == 13 (mod 30)) are expected."
+    },
+    "dependencies": "Mathlib natural number arithmetic and primality.",
+    "domains": "Natural widths and centers. Primality is Mathlib Nat.Prime.",
+    "nonvacuity": "Width thirteen and centers eighteen and thirty are verified concrete values from the source.",
+    "preparer": "site-publication-bd12b91cb84105daa98b907f1fbe86a7cdbae2ce",
+    "reviewer": "site-review-6ClqDA7z9y8Imr2G6rGIB3Hywu7B1ArLEP9pILrsPbg",
+    "source_sha256": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856",
+    "target_digest": "11219478e3bab7a9fd1defdfe61e7f030b0c948623db7e347cec3b6c2c1aa7ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Li Jingtao"
+    ],
+    "locator": "Comments, first two exceptions with smallest prime five, line 11",
+    "path": "README.md",
+    "prior_credit": "Li Jingtao, OEIS A401812, revision thirty-two, November 2026.",
+    "revision": "bd12b91cb84105daa98b907f1fbe86a7cdbae2ce",
+    "sha256": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856"
+  },
+  "source_digest": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856",
+  "sources": {
+    "README.md": {
+      "sha256": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef strictDoubleTwinPrimeEye (k n₁ n₂ : ℕ) : Prop :=\n  k < n₁ ∧ (n₂ = n₁ + k + 1 ∨ n₂ + 1 = n₁ + k) ∧\n    Nat.Prime (n₁ - 1) ∧ Nat.Prime (n₁ + 1) ∧ Nat.Prime (n₁ - k) ∧\n    Nat.Prime (n₁ + k) ∧ Nat.Prime (n₂ - 1) ∧ Nat.Prime (n₂ + 1) ∧\n    Nat.Prime (n₂ - k) ∧ Nat.Prime (n₂ + k)\n\ndef wishpool_target_prop : Prop :=\n  strictDoubleTwinPrimeEye 13 18 30 ∧ strictDoubleTwinPrimeEye 1273 1278 2550 ∧\n    ∀ k : ℕ, 5 ≤ k → k ≤ 1273 →\n      (∃ n₂, strictDoubleTwinPrimeEye k (k + 5) n₂) → k = 13 ∨ k = 1273\n",
+    "state": "preparing",
+    "target_digest": "11219478e3bab7a9fd1defdfe61e7f030b0c948623db7e347cec3b6c2c1aa7ca"
+  },
+  "target_id": "proposition"
+}

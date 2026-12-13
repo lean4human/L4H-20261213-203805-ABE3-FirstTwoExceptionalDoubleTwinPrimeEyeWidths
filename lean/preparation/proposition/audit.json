@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "验证宽度十三的较大中心三十，以及末端宽度一千二百七十三的较大中心二千五百五十。",
+      "clause": "source-1",
+      "conclusion": "要求两项成立，并排除区间内任何其他能在该最小邻点条件下产生双眼的宽度。",
+      "definitions": "以较小中心为列宽加五实现原文的最小素数条件，并保留有效双眼的八项素性。",
+      "dependencies": "原定义将每个宽度转成两个有限素性检查，筛选使用自然数素数，没有使用无穷性猜想。",
+      "hypotheses": "宽度下界为五，上界包含一千二百七十三。较大中心仍只能在两种对角偏移中取值。",
+      "nonvacuity": "两组给出的中心均经过独立筛验，第一组的最小邻点五与六个互异素邻点均存在。",
+      "quantifiers": "两组指定中心是单独的原子命题。任意宽度由有限闭区间限制，较大中心在前件中存在量化。",
+      "scope_and_credit": "原版第十一行归于数列作者。形式化只覆盖两项及其闭区间内的排除结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e513c378de7bf9d310c8cd513f262eaa521454377390c487783cdb59785e83f7",
+  "repository": "lean4human/L4H-20261213-203805-ABE3-FirstTwoExceptionalDoubleTwinPrimeEyeWidths",
+  "reviewer_operation": "site-review-6ClqDA7z9y8Imr2G6rGIB3Hywu7B1ArLEP9pILrsPbg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第十一行的两对中心与目标完全一致。独立筛选从五至一千二百七十三的每个宽度和两个偏移，只有十三和一千二百七十三通过。 已核对固定版的原句、上下文以及该条发布稿件和 Lean 的对应关系。",
+  "source_digest": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856",
+  "target_id": "proposition"
+}
