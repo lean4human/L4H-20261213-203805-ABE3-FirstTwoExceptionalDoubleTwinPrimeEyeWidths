@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-203805-ABE3-FirstTwoExceptionalDoubleTwinPrimeEyeWidths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "11219478e3bab7a9fd1defdfe61e7f030b0c948623db7e347cec3b6c2c1aa7ca",
+      "source": {
+        "revision": "bd12b91cb84105daa98b907f1fbe86a7cdbae2ce",
+        "path": "README.md",
+        "sha256": "c0821c6f30310626ab984b9a90896534103c628d802aab2239bed48bb4144856",
+        "authors": [
+          "Li Jingtao"
+        ],
+        "locator": "Comments, first two exceptions with smallest prime five, line 11",
+        "prior_credit": "Li Jingtao, OEIS A401812, revision thirty-two, November 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Among widths $5\\le k\\le 1273$ with the smallest prime $n_1-k=5$, the only qualifying widths are $13$ and $1273$, witnessed by centers $(18,30)$ and $(1278,2550)$.",
+          "title": "The first two exceptional double twin prime eye widths",
+          "value": "The finite claim certifies both examples and excludes intermediate widths for this smallest-prime condition."
+        },
+        "zh": {
+          "statement": "在 $5\\le k\\le1273$ 且最小素数 $n_1-k=5$ 时，只有列宽 $13$ 和 $1273$ 符合条件，对应的中心分别是 $(18,30)$ 和 $(1278,2550)$。",
+          "title": "最初两个例外双孪生素数图形列宽",
+          "value": "该有限结论验证两个例子，并在给定最小素数的条件下排除其间的其他列宽。"
+        }
+      }
+    }
+  }
 }
